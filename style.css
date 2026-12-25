@@ -1,0 +1,39 @@
+body{margin:0;font-family:Manrope,Arial,sans-serif;font-weight:500;color:#06373A}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:800}
+p{margin:0;line-height:1.55}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+.pick{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 10px}
+.chip{flex:0 0 auto;min-width:120px;box-sizing:border-box;min-height:56px;padding:0 22px;display:flex;align-items:center;justify-content:center;gap:8px;border:2px solid #06373A;border-radius:999px;font-weight:800;cursor:pointer;scroll-snap-align:start}
+.chip:has(:checked){background:#06373A;color:#fff}
+.chip:has(:focus-visible){outline:3px solid #2F8F83}
+.chip input{accent-color:#C8F169}
+fieldset{border:0;padding:0;margin:0 0 20px;min-width:0}
+legend{font-weight:800;margin-bottom:8px}
+#enrol .single,#enrol .topics{display:none}
+#enrol:has(.senior input:checked) .single{display:flex}
+#enrol:has(.senior input:checked):has(#t-single:checked) .topics{display:block}
+.wrap{flex-wrap:wrap}
+.topics .p1,.topics .p2{display:none}
+.topics:has(#paper1:checked) .p1{display:flex}
+.topics:has(#paper2:checked) .p2{display:flex}
+label[for]{cursor:pointer}
+.tab{position:relative;cursor:pointer;padding:12px 4px;border-bottom:3px solid transparent}
+.paper,.t0{display:flex}
+.t1,.t2{display:none}
+.topics:has(.paper option[value="1"]:checked) .t1{display:flex}
+.topics:has(.paper option[value="1"]:checked) .t0{display:none}
+.topics:has(.paper option[value="2"]:checked) .t2{display:flex}
+.topics:has(.paper option[value="2"]:checked) .t0{display:none}
+.burger{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:none;border:2px solid #C8F169;border-radius:12px;color:#fff;cursor:pointer}
+.menu{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 20px 24px;background:#06373A;box-shadow:0 12px 24px rgba(6,55,58,.35);font-weight:700;font-size:20px;visibility:hidden;opacity:0;transform:translateY(-16px);transition:all .2s}
+.menu.open{visibility:visible;opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.menu{transition:none}
+}
+
+*{box-sizing:border-box}
+@media (max-width:600px){h1{font-size:44px!important}
+h2{font-size:34px!important}
+}
+.tab[aria-current]{border-color:#C8F169}
+.tab:focus-visible{outline:2px solid #C8F169}
