@@ -20,3 +20,10 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('js-reveal');io.observe(el)});
 }
+// Tap anywhere outside the open menu to close it
+document.addEventListener('click',function(e){
+ if(!m.classList.contains('open')||m.contains(e.target)||b.contains(e.target))return;
+ e.preventDefault();e.stopPropagation();menu(false);
+},true);
+// iPhones only send taps from blank areas when the cursor is a pointer
+new MutationObserver(function(){document.body.style.cursor=m.classList.contains('open')?'pointer':''}).observe(m,{attributes:true});
