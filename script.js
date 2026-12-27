@@ -15,3 +15,8 @@ document.querySelectorAll('section button').forEach(function(btn){btn.onclick=fu
  if(!ok){alert('Please fill in every box and tick the consent box.');return}
  location.href='https://wa.me/27824397658?text='+encodeURIComponent(lines.join('\n'));
 }});
+// Scroll reveals (skipped for reduced motion)
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+ document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('js-reveal');io.observe(el)});
+}
