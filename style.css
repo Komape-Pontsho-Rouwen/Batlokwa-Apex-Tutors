@@ -82,3 +82,9 @@ h2{font-size:34px!important}
 .home .frame{position:relative;overflow:hidden;aspect-ratio:672/508;border-radius:18% 24px 24px 14%/24% 24px 24px 18%}
 .home .photo .frame img{position:absolute;top:0;left:-.75%;width:100.75%;height:auto;max-width:none;border-radius:0}
 @media (max-width:800px){.home .photo{justify-self:center}}
+
+/* Logo and enrol photo */
+.logo{display:flex;gap:10px;align-items:center;font-weight:800;line-height:1.15;font-size:17px}
+.logo b{color:#C8F169}
+.logo svg{width:44px;height:35px;fill:#C8F169;stroke:none}
+.enrol-photo{display:block;width:100%;height:auto;max-width:900px;margin:0 auto 40px;border-radius:24px}
